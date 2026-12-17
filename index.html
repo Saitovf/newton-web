@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>newton — образовательный центр</title>
+<meta name="description" content="Newton — образовательный центр в Алматы: подготовка к ЕНТ, НИШ, БИЛ и РФМШ, школьная база 3–9 класс, профориентация. Группы 6–8 человек, бесплатная диагностика.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: премиальный, понятный, дружелюбный — родитель за 5 секунд понимает, что здесь и куда нажать
+   IDEA: «гравитация знаний» — знак N в центре, вокруг орбиты и парящие карточки с главными фактами
+   PICTURE: тёмный космос со свечением бренда; белая монета N с орбитами, вокруг стеклянные карточки
+   COLOUR and TYPE: фирменный градиент #1e80e0 → #5a55c2 → #a0298f, глубокий индиго #120f2e, белый; Jost + Manrope
+   LAYOUT: герой → «какая цель?» 5 карточек → 3 шага → плитки «почему» → цена → филиалы → вопросы → заявка; липкая кнопка на телефоне */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0e0c22);--soft:light-dark(#f5f4fb,#17142f);--card:light-dark(#ffffff,#1a1735);
+ --ink:light-dark(#14122b,#f3f2fb);--mute:light-dark(#5d5b72,#b5b1cc);--line:light-dark(#e6e3f2,#2d2950);
+ --blue:#1e80e0;--violet:#5a4fcf;--mag:#a0298f;--deep:#120f2e;
+ --g:linear-gradient(120deg,#1e80e0 0%,#5a55c2 50%,#a0298f 100%);
+ --acc:light-dark(#4f45c8,#b3abff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jost,Manrope,sans-serif;line-height:1.06;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(38px,6vw,68px);font-weight:700}
+h2{font-size:clamp(30px,4vw,50px);font-weight:700}
+h3{font-size:21px;font-weight:600;line-height:1.2;letter-spacing:-.005em}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--acc);margin-bottom:14px}
+.eyebrow::before{content:"";width:22px;height:3px;border-radius:3px;background:var(--g)}
+.lede{font-size:18px;color:var(--mute);max-width:36em;margin-top:16px}
+.center{text-align:center;margin-inline:auto}
+.center .lede{margin-inline:auto}
+.gt{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;border:0;background:var(--g);background-size:150% 100%;color:#fff;font:800 16px Manrope,sans-serif;text-decoration:none;cursor:pointer;transition:background-position .4s,transform .15s,box-shadow .2s;box-shadow:0 10px 30px -10px rgba(90,79,207,.6)}
+.btn:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 14px 34px -10px rgba(160,41,143,.6)}
+.btn.ghost{background:rgba(255,255,255,.08);box-shadow:none;border:1.5px solid rgba(255,255,255,.35)}
+.btn.ghost:hover{background:rgba(255,255,255,.16)}
+.btn.white{background:#fff;color:#3e34b0;box-shadow:none}
+.btn svg{width:20px;height:20px}
+:focus-visible{outline:3px solid #7cc0ff;outline-offset:3px}
+
+/* шапка */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .25s,box-shadow .25s}
+header.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 28px/1 Jost,sans-serif;color:#fff;letter-spacing:-.01em}
+header.solid .logo{color:var(--ink)}
+.logo svg{width:42px;height:42px;flex:none}
+.links{display:flex;gap:26px;margin-left:auto}
+.links a{text-decoration:none;font-weight:700;font-size:15px;color:rgba(255,255,255,.8);padding:10px 0}
+header.solid .links a{color:var(--mute)}
+.links a:hover{color:#fff}header.solid .links a:hover{color:var(--ink)}
+.nav .btn{min-height:46px;padding:0 20px;font-size:15px}
+@media(max-width:980px){.links{display:none}.nav .btn{margin-left:auto}}
+@media(max-width:420px){.nav .btn span{display:none}.nav .btn{padding:0 14px}}
+
+/* ГЕРОЙ */
+.hero{position:relative;background:var(--deep);color:#fff;overflow:hidden;padding-top:clamp(110px,14vw,150px)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(80px);opacity:.75;pointer-events:none}
+.hero::before{width:620px;height:620px;left:-180px;top:-120px;background:#1e6fe0}
+.hero::after{width:560px;height:560px;right:-160px;bottom:-200px;background:#a0298f}
+.hero .glow{position:absolute;width:480px;height:480px;left:46%;top:10%;border-radius:50%;background:#5a3fd6;filter:blur(110px);opacity:.55;pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.pill{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:7px 14px 7px 8px;border-radius:999px;margin-bottom:24px;backdrop-filter:blur(6px)}
+.pill b{background:var(--g);padding:3px 10px;border-radius:999px;font-size:13px}
+.hero .lede{color:rgba(255,255,255,.78);font-size:19px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;color:rgba(255,255,255,.75);font-weight:600;font-size:15px}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust span::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--g) ;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.4 14.2-4.3-4.3 1.4-1.4 2.9 2.9 6.1-6.1 1.4 1.4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.4 14.2-4.3-4.3 1.4-1.4 2.9 2.9 6.1-6.1 1.4 1.4z'/%3E%3C/svg%3E") center/contain no-repeat;background:#7cc0ff}
+.orbit{position:relative;aspect-ratio:1/1;width:100%;max-width:560px;margin-left:auto}
+.orbit .ring{position:absolute;inset:var(--i);border:1.5px solid rgba(255,255,255,.14);border-radius:50%}
+.orbit .ring.spin{animation:spin var(--t) linear infinite}
+.orbit .ring.spin i{position:absolute;top:-7px;left:50%;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 18px 4px rgba(124,192,255,.7)}
+.orbit .ring.spin.m i{background:#ff9be8;box-shadow:0 0 18px 4px rgba(255,120,220,.6)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.coin{position:absolute;inset:31%;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 30px 80px -20px rgba(0,0,0,.6),0 0 0 14px rgba(255,255,255,.06),0 0 90px 10px rgba(110,90,255,.45)}
+.coin svg{width:58%;height:58%}
+.float{position:absolute;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);border-radius:20px;padding:14px 18px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);animation:bob 6s ease-in-out infinite;max-width:210px}
+.float small{display:block;font-size:13px;color:rgba(255,255,255,.7);font-weight:600}
+.float b{display:block;font:700 26px/1.1 Jost,sans-serif;white-space:nowrap}
+.float s{color:rgba(255,255,255,.55)}
+.f3 b{white-space:normal;font-size:22px}
+.f1{left:-2%;top:12%}.f2{right:-2%;top:4%;animation-delay:-2s}.f3{left:2%;bottom:8%;animation-delay:-4s}.f4{right:0;bottom:16%;animation-delay:-1s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.orbit .ring.spin,.float{animation:none}}
+.hero-foot{position:relative;z-index:1;margin-top:clamp(36px,5vw,64px);border-top:1px solid rgba(255,255,255,.12)}
+.hero-foot .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding-top:26px}
+.hero-foot div{padding-right:16px}
+.hero-foot b{display:block;font:700 clamp(26px,3vw,38px)/1.05 Jost,sans-serif}
+.hero-foot span{font-size:14px;color:rgba(255,255,255,.7)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.orbit{max-width:420px;margin:12px auto 0}.hero-foot .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}}
+@media(max-width:520px){.float{padding:10px 12px;border-radius:14px}.float b{font-size:19px}.float small{font-size:11px}.f1{left:-4%}.f2{right:-4%}}
+
+/* ЦЕЛИ */
+.goals{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,52px)}
+.goal{grid-column:span 2;position:relative;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:12px;cursor:pointer;font:inherit;color:inherit;transition:transform .2s,box-shadow .2s,border-color .2s;overflow:hidden;min-height:290px}
+.goal:nth-child(4),.goal:nth-child(5){grid-column:span 3}
+.goal::before{content:"";position:absolute;inset:auto -40px -60px auto;width:200px;height:200px;border-radius:50%;background:var(--c);opacity:.14;transition:transform .35s}
+.goal:hover{transform:translateY(-4px);box-shadow:0 24px 50px -24px rgba(60,40,160,.35);border-color:transparent}
+.goal:hover::before{transform:scale(1.25)}
+.goal .ic{width:58px;height:58px;border-radius:18px;background:var(--c);display:grid;place-items:center;color:#fff;box-shadow:0 10px 24px -8px var(--c)}
+.goal .ic svg{width:30px;height:30px}
+.goal .cls{font-weight:800;font-size:14px;color:var(--mute)}
+.goal h3{font-size:25px}
+.goal p{color:var(--mute);font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.goal .more{margin-top:auto;font-weight:800;color:var(--acc);display:flex;align-items:center;gap:6px}
+.goal .more::after{content:"→";transition:transform .2s}
+.goal:hover .more::after{transform:translateX(4px)}
+@media(max-width:980px){.goals{grid-template-columns:repeat(2,minmax(0,1fr))}.goal,.goal:nth-child(4),.goal:nth-child(5){grid-column:span 1}.goal:nth-child(5){grid-column:span 2}}
+@media(max-width:600px){.goals{grid-template-columns:minmax(0,1fr)}.goal:nth-child(5){grid-column:span 1}.goal{min-height:0}}
+
+/* ШАГИ */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(32px,4vw,52px);position:relative}
+.steps::before{content:"";position:absolute;top:36px;left:12%;right:12%;height:3px;border-radius:3px;background:var(--g);opacity:.5}
+.step{position:relative;text-align:center;padding:0 10px}
+.step .n{width:72px;height:72px;margin:0 auto 20px;border-radius:50%;background:var(--card);border:3px solid transparent;background-image:linear-gradient(var(--card),var(--card)),var(--g);background-origin:border-box;background-clip:padding-box,border-box;display:grid;place-items:center;font:700 28px Jost,sans-serif;position:relative;z-index:1}
+.step.hl .n{background:var(--g);color:#fff;border:0;box-shadow:0 14px 30px -10px rgba(90,79,207,.7)}
+.step h3{margin-bottom:8px}
+.step p{color:var(--mute);max-width:22em;margin:0 auto}
+.step .badge{display:inline-block;margin-top:12px;font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.step .badge s{color:var(--mute);font-weight:600}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr);gap:28px}.steps::before{top:0;bottom:0;left:35px;right:auto;width:3px;height:auto}.step{text-align:left;display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:18px;padding:0}.step .n{margin:0;grid-row:span 3}.step p{margin:0}.step .badge{justify-self:start}}
+.outcome{margin-top:clamp(32px,4vw,48px);display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.outcome span{padding:10px 18px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-weight:700}
+.outcome i{font-style:normal;color:var(--acc);font-weight:800}
+.outcome .lbl{background:none;border:0;color:var(--mute);font-weight:600;padding:0 6px}
+
+/* ПОЧЕМУ: плитки */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(180px,auto);gap:16px;margin-top:clamp(32px,4vw,52px)}
+.tile{border-radius:28px;padding:28px;background:var(--soft);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.tile p{color:var(--mute)}
+.tile .big{font:700 clamp(48px,6vw,76px)/.95 Jost,sans-serif}
+.t1{grid-column:span 3;grid-row:span 2;background:var(--deep);color:#fff;border:0}
+.t1::after{content:"";position:absolute;width:380px;height:380px;right:-120px;bottom:-140px;border-radius:50%;background:var(--g);filter:blur(30px);opacity:.75}
+.t1 p{color:rgba(255,255,255,.75);position:relative;z-index:1;max-width:26em}
+.t1 h3,.t1 .big{position:relative;z-index:1}
+.t1 .stairs{position:relative;z-index:1;margin-top:auto;width:100%;max-width:440px;height:auto}
+.t2{grid-column:span 3}.t3{grid-column:span 3}.t4{grid-column:span 2}.t5{grid-column:span 2}.t6{grid-column:span 2}
+.dots{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.dots i{width:30px;height:30px;border-radius:50%;background:var(--g)}
+.dots i:nth-child(n+7){opacity:.4}
+.unis{display:flex;flex-wrap:wrap;gap:8px}
+.unis span{font:600 18px Jost,sans-serif;padding:8px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:6px}
+.wk span{font-size:11px;font-weight:800;text-align:center;color:var(--mute)}
+.wk i{aspect-ratio:1;border-radius:8px;background:var(--card);border:1px solid var(--line)}
+.wk i.a{background:var(--violet);border-color:var(--violet)}.wk i.b{background:var(--mag);border-color:var(--mag)}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.t1,.t2,.t3{grid-column:span 2;grid-row:auto}.t4,.t5,.t6{grid-column:span 1}.t6{grid-column:span 2}}
+@media(max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}.t1,.t2,.t3,.t4,.t5,.t6{grid-column:span 1}}
+
+/* ЦЕНА */
+.price{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:clamp(32px,4vw,52px)}
+.pcard{border-radius:32px;padding:clamp(28px,4vw,48px);background:var(--g);color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:16px}
+.pcard::after{content:"";position:absolute;width:300px;height:300px;right:-80px;top:-100px;border-radius:50%;border:40px solid rgba(255,255,255,.08)}
+.pcard .sum{font:700 clamp(54px,8vw,96px)/.95 Jost,sans-serif;white-space:nowrap;position:relative}
+.pcard .sum small{display:block;font:600 18px Manrope,sans-serif;opacity:.85;margin-bottom:6px}
+.pcard p{color:rgba(255,255,255,.88);max-width:30em;position:relative}
+.pside{display:grid;gap:16px}
+.pbox{border-radius:28px;padding:26px;background:var(--soft);border:1px solid var(--line);display:flex;gap:18px;align-items:flex-start}
+.pbox .ic{flex:none;width:52px;height:52px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
+.pbox .ic svg{width:28px;height:28px}
+.pbox p{color:var(--mute);margin-top:4px}
+.pbox.hl{background:var(--deep);color:#fff;border:0}
+.pbox.hl p{color:rgba(255,255,255,.75)}
+.pbox.hl .ic{background:var(--g);border:0}
+@media(max-width:860px){.price{grid-template-columns:minmax(0,1fr)}}
+
+/* ФИЛИАЛЫ */
+.places{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;margin-top:clamp(32px,4vw,52px)}
+.hq{border-radius:32px;padding:clamp(26px,3.5vw,40px);background:var(--deep);color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:14px}
+.hq::after{content:"";position:absolute;width:320px;height:320px;left:-100px;bottom:-160px;border-radius:50%;background:var(--g);filter:blur(40px);opacity:.7}
+.hq>*{position:relative;z-index:1}
+.hq .tagw{align-self:flex-start;background:var(--g);font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px}
+.hq p{color:rgba(255,255,255,.8)}
+.hq a.btn{align-self:flex-start;margin-top:auto}
+.brs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.br{display:flex;gap:14px;align-items:center;padding:18px;border-radius:22px;background:var(--soft);border:1px solid var(--line);text-decoration:none;transition:border-color .2s,transform .2s}
+.br:hover{border-color:var(--violet);transform:translateY(-2px)}
+.br .pin{flex:none;width:46px;height:46px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
+.br .pin svg{width:22px;height:22px}
+.br b{display:block;font-size:16.5px}
+.br small{display:block;color:var(--mute);font-size:14px}
+.br .go{margin-left:auto;font-weight:800;color:var(--acc);white-space:nowrap;font-size:14px}
+@media(max-width:900px){.places{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.brs{grid-template-columns:minmax(0,1fr)}}
+
+/* FAQ */
+.faqg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:start}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;font:700 18px Manrope,sans-serif;padding:20px 0;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:34px;height:34px;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' stroke='%235a4fcf' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mute);padding:0 0 20px;max-width:60em}
+@media(max-width:860px){.faqg{grid-template-columns:minmax(0,1fr)}}
+
+/* ЗАЯВКА */
+.signup{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.signup::before{content:"";position:absolute;width:600px;height:600px;right:-200px;top:-200px;border-radius:50%;background:#5a3fd6;filter:blur(120px);opacity:.6}
+.signup::after{content:"";position:absolute;width:500px;height:500px;left:-200px;bottom:-250px;border-radius:50%;background:#a0298f;filter:blur(120px);opacity:.5}
+.sgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.signup .lede{color:rgba(255,255,255,.75)}
+.perks{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+.perks li{display:flex;gap:12px;align-items:center;font-weight:700}
+.perks li i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--g);display:grid;place-items:center}
+.perks li i::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.contacts{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:28px}
+.contacts a{display:flex;gap:10px;align-items:center;font-weight:800;text-decoration:none;min-height:44px}
+.contacts svg{width:26px;height:26px}
+form{display:grid;gap:14px;background:var(--card);color:var(--ink);border-radius:32px;padding:clamp(24px,3.5vw,40px);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+form h3{font-size:24px}
+label{display:grid;gap:6px;font-weight:800;font-size:14.5px}
+input,select{font:16px Manrope,sans-serif;min-height:54px;padding:0 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);width:100%}
+input:focus,select:focus{border-color:var(--violet);outline:none;box-shadow:0 0 0 4px rgba(90,79,207,.18)}
+input[aria-invalid=true]{border-color:#d33}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+.err{color:#d33;font-weight:700;font-size:14px;min-height:1.2em}
+.ready{display:none;gap:12px;padding:18px;border-radius:20px;background:var(--soft);border:2px dashed var(--violet)}
+.ready.on{display:grid}
+.ready code{font:14px/1.5 Manrope,sans-serif;color:var(--mute)}
+.ready .bt{display:flex;gap:10px;flex-wrap:wrap}
+.btn.plain{background:var(--card);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:#0b0920;color:#a9a5c4;padding:40px max(5vw,16px)}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+footer nav a{text-decoration:none;font-weight:700;padding:8px 0}
+footer nav a:hover{color:#fff}
+
+/* модальное окно программы */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,8,30,.6);backdrop-filter:blur(6px)}
+.modal.on{display:flex}
+.sheet{background:var(--bg);border-radius:32px;max-width:860px;width:100%;max-height:min(90vh,900px);overflow-y:auto;position:relative;box-shadow:0 40px 100px -20px rgba(0,0,0,.6);animation:pop .25s ease-out}
+@keyframes pop{from{transform:translateY(16px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}}
+.sheet .top{padding:clamp(26px,4vw,40px);background:var(--c,var(--violet));color:#fff;border-radius:32px 32px 0 0;position:relative;overflow:hidden}
+.sheet .top::after{content:"";position:absolute;width:260px;height:260px;right:-80px;top:-90px;border-radius:50%;border:36px solid rgba(255,255,255,.12)}
+.sheet .top .cls{font-weight:800;opacity:.85}
+.sheet .top h3{font-size:clamp(28px,3.6vw,40px);margin-top:6px;max-width:16em}
+.sheet .x{position:absolute;right:16px;top:16px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:26px;cursor:pointer;display:grid;place-items:center}
+.sheet .body{padding:clamp(24px,4vw,40px);display:grid;gap:22px}
+.sheet .body p{color:var(--mute)}
+.sheet h4{margin:0 0 10px;font:700 15px Manrope,sans-serif;color:var(--mute)}
+.subj{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.subj div{display:flex;gap:10px;align-items:center;font-weight:800;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.subj i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--violet));flex:none}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.ticks li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;margin-top:1px;background:var(--c,var(--violet)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/15px no-repeat}
+.callout{padding:18px 20px;border-radius:20px;background:var(--soft);border:1px solid var(--line);font-weight:600}
+.callout b{color:var(--acc)}
+.sheet .foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:20px clamp(24px,4vw,40px) clamp(24px,4vw,36px);border-top:1px solid var(--line)}
+.score{display:grid;gap:12px}
+.score>div{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;font-weight:700}
+.score b{font:700 19px Jost,sans-serif;white-space:nowrap}
+.sbar{height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.sbar i{display:block;height:100%;border-radius:99px;background:var(--ink)}
+.sbar i.g{background:var(--g)}
+
+/* липкая кнопка на телефоне */
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;gap:8px;padding:8px;border-radius:999px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);box-shadow:0 10px 40px -10px rgba(0,0,0,.4);border:1px solid var(--line);transform:translateY(120%);transition:transform .3s}
+.mbar.on{transform:none}
+.mbar .btn{flex:1;min-height:48px;padding:0 14px;font-size:15px}
+.mbar .wa{flex:none;width:48px;min-height:48px;padding:0;background:#25a35a;box-shadow:none}
+@media(max-width:760px){.mbar{display:flex}footer{padding-bottom:96px}}
+
+/* появление */
+.rv{opacity:0}
+.rv.in{animation:rise 1.1s var(--ease) var(--d,0s) both}
+@media(prefers-reduced-motion:reduce){.rv,.rv.in{opacity:1;animation:none}}
+
+/* ═══════════════ КОСМОС ═══════════════ */
+:root,:root[data-theme=light]{color-scheme:dark;
+ --bg:#05040f;--soft:rgba(255,255,255,.03);--card:rgba(16,13,40,.62);
+ --ink:#f3f2fb;--mute:#aca8ca;--line:rgba(255,255,255,.09);--acc:#b9aeff;--deep:rgba(12,10,34,.72);
+ --ease:cubic-bezier(.2,.8,.2,1);
+ --star:linear-gradient(90deg,#8fd0ff,#b9a8ff 25%,#ff9be0 50%,#ffc49a 70%,#8fd0ff)}
+html{background:#05040f}
+body{background:transparent}
+::selection{background:#6d5cff;color:#fff}
+#cosmos{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+#prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:var(--star);box-shadow:0 0 12px 1px #a99bff;pointer-events:none}
+@keyframes rise{from{opacity:0;translate:0 34px;filter:blur(10px)}to{opacity:1;translate:none;filter:none}}
+@keyframes zoom{from{opacity:0;scale:.55;filter:blur(24px)}}
+@keyframes shine{to{background-position:-250% 0}}
+@keyframes neb{to{translate:70px 40px;scale:1.18}}
+@keyframes twk{50%{opacity:.35;scale:.8}}
+
+.band{position:relative;overflow:clip}
+.band>.wrap{position:relative;z-index:1}
+h2{text-shadow:0 0 50px rgba(140,120,255,.35)}
+.eyebrow{color:#c3b6ff;letter-spacing:.02em}
+.eyebrow::before{background:var(--star);box-shadow:0 0 10px #a99bff;width:28px}
+.gt{background:var(--star);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 9s linear infinite}
+
+/* кнопки: блик + свечение + магнит */
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:background-position .4s,transform .15s,box-shadow .3s,translate .45s var(--ease);box-shadow:0 10px 30px -10px rgba(90,79,207,.7),0 0 24px -4px rgba(140,110,255,.55)}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);translate:-130% 0;transition:translate .9s var(--ease);pointer-events:none}
+.btn:hover::after{translate:130% 0}
+.btn:hover{box-shadow:0 16px 40px -10px rgba(160,41,143,.7),0 0 40px -2px rgba(150,120,255,.75)}
+.btn.ghost,.btn.plain{box-shadow:none}
+.btn.white{box-shadow:0 0 30px -6px rgba(255,255,255,.5)}
+
+/* шапка */
+header.solid{background:rgba(5,4,15,.55);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
+.logo svg{filter:drop-shadow(0 0 12px rgba(140,120,255,.6))}
+
+/* ГЕРОЙ: небо, горизонт, орбиты */
+.hero{background:transparent;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.hero::before,.hero::after,.hero .glow{opacity:.32;mix-blend-mode:screen;animation:neb 18s ease-in-out infinite alternate}
+.hero::after{animation-delay:-9s;animation-duration:22s}
+.hero .glow{animation-duration:14s}
+.hero h1{text-shadow:0 0 60px rgba(120,110,255,.35)}
+.split .w{display:inline-block;opacity:0;animation:rise 1.1s var(--ease) calc(.45s + var(--i,0)*.075s) forwards}
+.split .w.gt{animation:rise 1.1s var(--ease) calc(.45s + var(--i,0)*.075s) forwards,shine 9s linear infinite}
+.hero .pill{animation:rise 1s var(--ease) .25s both}
+.hero .lede{animation:rise 1s var(--ease) 1s both}
+.hero .cta{animation:rise 1s var(--ease) 1.15s both}
+.hero .trust{animation:rise 1s var(--ease) 1.3s both}
+.hero-foot{animation:rise 1.2s var(--ease) 1.45s both;border-top:0}
+.hero-foot b{text-shadow:0 0 24px rgba(160,150,255,.5)}
+.hero-foot b span{font:inherit;color:inherit}
+.pill{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);box-shadow:0 0 30px -8px rgba(140,120,255,.6)}
+.pill b{background:var(--star);background-size:250% auto;animation:shine 9s linear infinite;color:#1a1240}
+
+.horizon{position:absolute;left:0;right:0;bottom:0;height:clamp(190px,25vw,380px);pointer-events:none}
+.horizon::before{content:"";position:absolute;inset:-70% 0 0;background:radial-gradient(120% 55% at 50% 80%,rgba(255,170,115,.85),rgba(240,100,160,.5) 30%,rgba(130,70,215,.22) 56%,transparent 76%);animation:dawn 7s ease-in-out infinite alternate}
+@keyframes dawn{to{opacity:.65;scale:1.04 .95}}
+.horizon svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.horizon g{transition:transform 1.2s var(--ease)}
+.horizon .far{transform:translateX(calc(var(--hx,0) * -10px))}
+.horizon .mid{transform:translateX(calc(var(--hx,0) * -22px))}
+.horizon .near{transform:translateX(calc(var(--hx,0) * -36px))}
+
+.orbit{transform:perspective(1200px) rotateX(var(--oy,0deg)) rotateY(var(--ox,0deg));transition:transform .8s var(--ease);animation:zoom 1.8s var(--ease) .35s both}
+.orbit .ring{border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 0 50px rgba(120,140,255,.06)}
+.orbit .ring:first-child{border-style:dashed;border-color:rgba(255,255,255,.13);animation:spin 140s linear infinite reverse}
+.orbit .ring.spin::before{content:"";position:absolute;inset:-1px;border-radius:50%;background:conic-gradient(from 270deg,transparent 0deg,var(--tc,rgba(124,192,255,.9)) 90deg,transparent 90.5deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px))}
+.orbit .ring.spin i{width:24px;height:24px;top:-12px;margin-left:-12px;background:radial-gradient(circle at 32% 30%,#fff,#9ad6ff 22%,#2a5bd7 60%,#081040);box-shadow:inset -4px -5px 8px rgba(0,0,0,.55),0 0 26px 6px rgba(124,192,255,.55)}
+.orbit .ring.spin.m{--tc:rgba(255,140,225,.9)}
+.orbit .ring.spin.m i{width:34px;height:34px;top:-17px;margin-left:-17px;background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.85),transparent 28%),repeating-linear-gradient(-22deg,#ffb2ee 0 4px,#c64fae 4px 8px,#7c2a8c 8px 11px);box-shadow:inset -8px -8px 14px rgba(0,0,0,.65),0 0 30px 6px rgba(255,120,220,.45)}
+.orbit .ring.spin.r{animation-direction:reverse;--tc:rgba(255,210,150,.9)}
+.orbit .ring.spin.r::before{background:conic-gradient(from 0deg,var(--tc) 0deg,transparent 90deg)}
+.orbit .ring.spin.r i{width:16px;height:16px;top:-8px;margin-left:-8px;background:radial-gradient(circle at 32% 30%,#fff4dc,#f0b062 40%,#6b3a10);box-shadow:inset -3px -3px 5px rgba(0,0,0,.5),0 0 18px 4px rgba(255,190,120,.6)}
+.orbit .ring.spin.r i::after{content:"";position:absolute;inset:30% -70%;border-radius:50%;border:2px solid rgba(255,225,180,.7);transform:rotate(-18deg)}
+.coin{animation:pulse 4.5s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 30px 80px -20px rgba(0,0,0,.6),0 0 0 20px rgba(255,255,255,.07),0 0 160px 34px rgba(140,110,255,.6)}}
+.coin::before{content:"";position:absolute;inset:-26%;border-radius:50%;z-index:-1;background:conic-gradient(from 0deg,transparent,rgba(124,192,255,.55),transparent 28%,rgba(255,120,220,.5),transparent 58%,rgba(255,190,130,.45),transparent 80%);filter:blur(20px);animation:spin 9s linear infinite}
+.coin::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.9) 48%,transparent 60%);background-size:300% 100%;mix-blend-mode:soft-light;animation:shine 5s ease-in-out infinite}
+.float{background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.17);box-shadow:0 24px 50px -20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.22),0 0 30px -10px rgba(140,120,255,.5)}
+@keyframes bob{50%{transform:none;translate:0 -12px}}
+
+/* карточки: свет под курсором + 3D-наклон */
+.tilt{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .6s var(--ease),box-shadow .3s,border-color .3s}
+.tilt:hover{--ty:-6px;transition:transform .15s linear,box-shadow .3s,border-color .3s}
+.spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;z-index:3;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(150,135,255,.14),transparent 45%)}
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(180,205,255,.95),transparent 55%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+:hover>.spot{opacity:1}
+.hq>.spot{position:absolute;z-index:3}
+.pbox,.br{position:relative;overflow:hidden}
+
+.goal{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border-color:rgba(255,255,255,.08)}
+.goal::before{filter:blur(34px);opacity:.38}
+.goal:hover{box-shadow:0 30px 70px -30px var(--c),0 0 0 1px rgba(255,255,255,.08);border-color:transparent}
+.goal .ic{box-shadow:0 10px 30px -6px var(--c),0 0 24px -4px var(--c),inset 0 1px 0 rgba(255,255,255,.3)}
+.tags span{background:rgba(255,255,255,.05)}
+
+.steps::before{height:2px;opacity:.7;background:linear-gradient(90deg,transparent,#7cc0ff,#a99bff,#ff8fd8,transparent)}
+.steps::after{content:"";position:absolute;top:30px;left:12%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px #a99bff,0 0 34px 12px rgba(124,192,255,.5);animation:cometx 5s var(--ease) infinite}
+@keyframes cometx{0%{left:12%;opacity:0}12%,88%{opacity:1}100%{left:88%;opacity:0}}
+@keyframes comety{0%{top:0;opacity:0}12%,88%{opacity:1}100%{top:100%;opacity:0}}
+@media(max-width:760px){.steps::after{left:30px;top:0;margin-left:0;animation-name:comety}}
+.step .n{background-image:linear-gradient(#0c0a1f,#0c0a1f),var(--g);box-shadow:0 0 30px -4px rgba(124,140,255,.45)}
+.step.hl .n{box-shadow:0 0 40px 2px rgba(140,110,255,.7)}
+
+.tile{background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015))}
+.t1{background:radial-gradient(ellipse at 85% 105%,rgba(160,41,143,.4),transparent 60%),radial-gradient(ellipse at 0% 0%,rgba(30,128,224,.28),transparent 55%),rgba(10,8,28,.82);border:1px solid rgba(255,255,255,.08)}
+.t1::after{animation:neb 12s ease-in-out infinite alternate}
+.dots i{box-shadow:0 0 14px rgba(150,130,255,.7);animation:twk 2.6s ease-in-out infinite}
+.dots i:nth-child(2n){animation-delay:-.9s}.dots i:nth-child(3n){animation-delay:-1.7s}
+.unis span{background:rgba(255,255,255,.05)}
+
+.pcard{background:linear-gradient(120deg,#1e80e0,#5a55c2,#a0298f,#5a55c2,#1e80e0);background-size:300% 100%;animation:aur 14s linear infinite;box-shadow:0 40px 90px -40px rgba(120,80,255,.9)}
+@keyframes aur{to{background-position:-300% 0}}
+.pcard::before{content:"";position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 85% 70%,#fff,transparent),radial-gradient(1px 1px at 40% 80%,#fff,transparent),radial-gradient(1px 1px at 55% 45%,#fff,transparent),radial-gradient(1.5px 1.5px at 10% 85%,#fff,transparent);opacity:.8;animation:twk 3s ease-in-out infinite}
+.pcard>*{position:relative}
+.pbox{background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015))}
+
+.hq{border:1px solid rgba(255,255,255,.08)}
+.hq::after{animation:neb 12s ease-in-out infinite alternate}
+.br{background:rgba(255,255,255,.035)}
+.br:hover{border-color:rgba(170,160,255,.5);box-shadow:0 0 30px -10px rgba(140,120,255,.6)}
+
+.faq summary::after{background-color:rgba(255,255,255,.06)}
+.faq details[open] summary{color:#d4cbff}
+
+/* заявка: солнце и галактика */
+.signup{background:transparent}
+.signup::before{width:1000px;height:1000px;right:auto;left:calc(50% - 500px);top:-580px;filter:none;opacity:1;background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(255,226,190,.8) 2.5%,rgba(255,160,100,.45) 8%,rgba(220,90,170,.2) 24%,rgba(120,80,220,.08) 42%,transparent 62%);animation:sun 6s ease-in-out infinite alternate}
+@keyframes sun{to{scale:1.08;opacity:.85}}
+.signup::after{width:170%;height:260px;left:-35%;bottom:12%;border-radius:50%;rotate:-24deg;filter:blur(36px);opacity:.55;background:radial-gradient(ellipse at 60% 50%,rgba(255,210,160,.55),rgba(170,120,255,.28) 35%,rgba(60,100,255,.1) 60%,transparent 72%)}
+form{position:relative;background:rgba(14,12,36,.8);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 100px -30px rgba(0,0,0,.8),0 0 60px -20px rgba(140,120,255,.5)}
+input,select{background:rgba(255,255,255,.05)}
+option{background:#14112e;color:#f3f2fb}
+.ready{background:rgba(255,255,255,.04)}
+
+footer{background:rgba(3,2,10,.85);border-top:1px solid var(--line);backdrop-filter:blur(10px)}
+.modal{background:rgba(3,2,12,.7);backdrop-filter:blur(10px)}
+.sheet{background:#0c0a20;border:1px solid var(--line);animation:zoom .45s var(--ease)}
+
+/* планеты-декор */
+.planet{position:absolute;border-radius:50%;pointer-events:none;z-index:0;will-change:transform}
+.pl1{width:240px;height:240px;right:-80px;top:70px;background:radial-gradient(circle at 30% 28%,#c8e2ff 0,#4a7be0 22%,#1d2a7a 55%,#060920 76%);box-shadow:inset -34px -30px 60px rgba(0,0,0,.8),0 0 90px rgba(80,130,255,.35)}
+.pl2{width:130px;height:130px;left:-30px;top:34%;background:radial-gradient(circle at 34% 30%,#fff0d6,#e5a55c 32%,#7a4318 66%,#1e0d04);box-shadow:inset -18px -16px 30px rgba(0,0,0,.7),0 0 60px rgba(255,170,90,.3)}
+.pl2::after{content:"";position:absolute;inset:36% -55%;border-radius:50%;border:6px solid rgba(255,220,170,.4);border-top-color:rgba(255,220,170,.12);transform:rotate(-18deg)}
+.pl3{width:70px;height:70px;right:7%;top:50px;background:radial-gradient(circle at 32% 30%,#ffd0ee,#d0489e 40%,#4d0f3c);box-shadow:inset -10px -10px 18px rgba(0,0,0,.7),0 0 40px rgba(255,90,200,.4)}
+.pl4{width:120px;height:120px;left:-40px;bottom:50px;background:radial-gradient(circle at 34% 30%,#f4f4fa,#9a98b0 40%,#3a3850 75%,#141322);box-shadow:inset -16px -14px 26px rgba(0,0,0,.75),0 0 50px rgba(200,200,255,.2)}
+@media(max-width:760px){.planet{scale:.55;opacity:.7}}
+@media(prefers-reduced-motion:reduce){.split .w,.hero .pill,.hero .lede,.hero .cta,.hero .trust,.hero-foot,.orbit,.coin,.coin::before,.coin::after,.gt,.pill b,.pcard,.pcard::before,.dots i,.steps::after,.horizon::before,.signup::before,.hero::before,.hero::after,.hero .glow,.t1::after,.hq::after,.orbit .ring:first-child{animation:none!important}.split .w{opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="cosmos" aria-hidden="true"></canvas>
+<div id="prog" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="nG" gradientUnits="userSpaceOnUse" x1="30" y1="30" x2="92" y2="92"><stop offset="0" stop-color="#1e80e0"/><stop offset=".55" stop-color="#4a3cf0"/><stop offset="1" stop-color="#b0298f"/></linearGradient>
+  <symbol id="nmark" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#fff"/><path d="M38 84V41L82 80V32" fill="none" stroke="url(#nG)" stroke-width="15" stroke-linejoin="round"/></symbol>
+  <symbol id="n" viewBox="20 20 80 80"><path d="M38 84V41L82 80V32" fill="none" stroke="url(#nG)" stroke-width="15" stroke-linejoin="round"/></symbol>
+ </defs>
+</svg>
+
+<header id="hdr">
+ <nav class="nav" aria-label="Главное меню">
+  <a class="logo" href="#top"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#nmark"/></svg>newton</a>
+  <div class="links"><a href="#goals">Программы</a><a href="#start">Как начать</a><a href="#why">О нас</a><a href="#price">Стоимость</a><a href="#places">Филиалы</a><a href="#faq">Вопросы</a></div>
+  <a class="btn" href="#signup"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14zM7 11h5v5H7z"/></svg><span>Записаться</span></a>
+ </nav>
+</header>
+
+<main id="top">
+ <!-- ГЕРОЙ -->
+ <section class="hero">
+  <div class="glow"></div>
+  <div class="horizon" aria-hidden="true">
+   <svg viewBox="0 0 1440 360" preserveAspectRatio="none">
+    <defs>
+     <linearGradient id="hzFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2560"/><stop offset="1" stop-color="#120c28"/></linearGradient>
+     <linearGradient id="hzMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1236"/><stop offset="1" stop-color="#0a0718"/></linearGradient>
+    </defs>
+    <g class="far"><path fill="url(#hzFar)" opacity=".85" d="M-60 230L0 214 60 205 120 215 190 168 260 200 330 158 400 190 470 148 540 186 610 174 680 136 760 180 830 162 900 196 970 152 1050 186 1120 158 1190 190 1260 168 1340 200 1440 176 1500 190V360H-60Z"/></g>
+    <g class="mid"><path fill="url(#hzMid)" d="M-60 268L0 262 80 238 150 256 230 212 300 246 380 222 450 252 520 228 600 256 680 216 750 246 840 232 920 262 1000 222 1080 252 1160 228 1240 258 1320 232 1440 252 1500 244V360H-60Z"/></g>
+    <g class="near"><path fill="#05040f" d="M-60 300L0 296 100 278 190 296 280 270 360 292 450 282 540 304 620 280 720 300 800 276 900 298 990 286 1080 306 1170 280 1260 298 1350 284 1440 300 1500 292V360H-60Z"/></g>
+   </svg>
+  </div>
+  <div class="wrap" style="padding-inline:max(5vw,16px);max-width:calc(1240px + 10vw)">
+   <div>
+    <span class="pill"><b>0 ₸</b> Бесплатная диагностика по заявке</span>
+    <h1 class="split"><span class="w">Подготовка</span> <span class="w">к</span> <span class="w gt">ЕНТ,</span> <span class="w gt">НИШ</span> <span class="w gt">и</span> <span class="w gt">РФМШ</span> <span class="w">в</span> <span class="w">Алматы</span></h1>
+    <p class="lede">Образовательный центр Newton для 3–11 класса. Закрываем пробелы, укрепляем школьную программу и готовим к поступлению — по авторской методике в группах по 6–8 человек.</p>
+    <div class="cta">
+     <a class="btn" href="#signup">Записаться на диагностику</a>
+     <a class="btn ghost" href="#goals">Выбрать программу</a>
+    </div>
+    <div class="trust"><span>7+ лет опыта</span><span>5 филиалов</span><span>Преподаватели — выпускники РФМШ и НУ</span></div>
+   </div>
+   <div class="orbit" aria-hidden="true">
+    <div class="ring" style="--i:0"></div>
+    <div class="ring spin" style="--i:9%;--t:38s"><i></i></div>
+    <div class="ring spin m" style="--i:19%;--t:24s"><i></i></div>
+    <div class="ring spin r" style="--i:25.5%;--t:13s"><i></i></div>
+    <div class="coin"><svg viewBox="20 20 80 80"><use href="#n"/></svg></div>
+    <div class="float f1"><small>Диагностика</small><b>0 ₸</b><small><s>25 000 ₸</s></small></div>
+    <div class="float f2"><small>В группе</small><b>6–8 детей</b></div>
+    <div class="float f3"><small>Для ЕНТ</small><b>Гарантия гранта</b><small>по договору</small></div>
+    <div class="float f4"><small>Занятия</small><b>3 × 3 часа</b><small>в неделю, офлайн</small></div>
+   </div>
+  </div>
+  <div class="hero-foot">
+   <div class="wrap" style="padding-inline:max(5vw,16px);max-width:calc(1240px + 10vw);padding-bottom:36px">
+    <div><b>3–11</b><span>классы</span></div>
+    <div><b data-n="5">5</b><span>программ под разные цели</span></div>
+    <div><b><span data-n="8">8</span>+ лет</b><span>стаж психолога-профориентолога</span></div>
+    <div><b>от <span data-n="40000">40 000</span> ₸</b><span>в месяц в среднем</span></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- ЦЕЛИ -->
+ <section class="band" id="goals"><div class="planet pl1" data-s=".25" aria-hidden="true"></div>
+  <div class="wrap">
+   <div class="center" style="max-width:760px">
+    <span class="eyebrow">Программы</span>
+    <h2>Какая цель у вашего ребёнка?</h2>
+    <p class="lede">Выберите — покажем программу, предметы и формат подготовки.</p>
+   </div>
+   <div class="goals" id="goalsGrid"></div>
+  </div>
+ </section>
+
+ <!-- КАК НАЧАТЬ -->
+ <section class="band" id="start" style="background:var(--soft)">
+  <div class="wrap">
+   <div class="center" style="max-width:760px">
+    <span class="eyebrow">Как начать</span>
+    <h2>Три простых шага</h2>
+    <p class="lede">Сначала бесплатно проверяем уровень ребёнка, а потом подбираем группу и филиал рядом с домом.</p>
+   </div>
+   <div class="steps">
+    <div class="step rv"><div class="n">1</div><h3>Оставьте заявку</h3><p>Через форму на сайте или в WhatsApp — это займёт минуту.</p></div>
+    <div class="step hl rv"><div class="n">2</div><h3>Бесплатная диагностика</h3><p>Аудит знаний, тест Голланда и консультация специалиста в головном офисе на Гагарина, 124.</p><span class="badge"><s>25 000 ₸</s> 0 ₸</span></div>
+    <div class="step rv"><div class="n">3</div><h3>Занятия рядом с домом</h3><p>Подберём группу по уровню и удобный филиал из пяти по Алматы.</p></div>
+   </div>
+   <div class="outcome rv"><span class="lbl">После диагностики вы знаете:</span><span>уровень</span><i>→</i><span>пробелы</span><i>→</i><span>цель</span><i>→</i><span>план подготовки</span></div>
+  </div>
+ </section>
+
+ <!-- ПОЧЕМУ -->
+ <section class="band" id="why"><div class="planet pl2" data-s=".35" aria-hidden="true"></div>
+  <div class="wrap">
+   <span class="eyebrow">Почему Newton</span>
+   <h2 style="max-width:14em">Ребёнок понимает предмет, а не заучивает</h2>
+   <div class="bento">
+    <div class="tile t1 rv">
+     <span class="big">7+ лет</span>
+     <h3>Международный образовательный центр</h3>
+     <p>Авторская методика: находим пробелы прошлых лет, закрываем их и параллельно укрепляем текущую программу.</p>
+     <svg class="stairs" id="stairs" viewBox="0 0 440 230" role="img" aria-label="Лестница знаний: пропущенные ступени закрываются, и ребёнок поднимается выше"></svg>
+    </div>
+    <div class="tile t2 rv">
+     <span class="big gt">6–8</span>
+     <h3>учеников в группе</h3>
+     <p>Преподаватель видит каждого, плюс индивидуальное сопровождение.</p>
+     <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="tile t3 rv">
+     <h3>Сильные преподаватели</h3>
+     <p>Квалифицированные педагоги, в том числе выпускники:</p>
+     <div class="unis"><span>РФМШ</span><span>Назарбаев Университет</span></div>
+     <p>Доступно объясняют сложные темы и поддерживают мотивацию.</p>
+    </div>
+    <div class="tile t4 rv">
+     <h3>3 раза в неделю по 3 часа</h3>
+     <div class="wk" aria-label="ПН, СР, ПТ или ВТ, ЧТ, СБ">
+      <span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span>
+      <i class="a"></i><i></i><i class="a"></i><i></i><i class="a"></i><i></i><i></i>
+      <i></i><i class="b"></i><i></i><i class="b"></i><i></i><i class="b"></i><i></i>
+     </div>
+     <p>Утренние, дневные и вечерние группы.</p>
+    </div>
+    <div class="tile t5 rv">
+     <h3>Все предметы в одном центре</h3>
+     <p>Единая система — не нужно искать отдельных репетиторов по каждому предмету.</p>
+    </div>
+    <div class="tile t6 rv">
+     <h3>Офлайн, рядом с домом</h3>
+     <p>Занятия с преподавателями вживую в одном из 5 филиалов Алматы.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- ЦЕНА -->
+ <section class="band" id="price" style="background:var(--soft)"><div class="planet pl3" data-s=".18" aria-hidden="true"></div>
+  <div class="wrap">
+   <span class="eyebrow">Стоимость</span>
+   <h2>Понятная цена и бесплатный старт</h2>
+   <div class="price">
+    <div class="pcard rv">
+     <div class="sum"><small>в среднем</small>от 40 000 ₸</div>
+     <p>в месяц. Точная стоимость зависит от выбранной программы, пакета и условий оплаты — рассчитаем на консультации.</p>
+     <a class="btn white" href="#signup" style="align-self:flex-start;margin-top:auto">Узнать точную стоимость</a>
+    </div>
+    <div class="pside">
+     <div class="pbox hl rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8h1a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zM15 5a1 1 0 1 1 0 2h-2a2 2 0 0 1 2-2zM9 5a2 2 0 0 1 2 2H9a1 1 0 0 1 0-2zM5 9h6v1H5zm2 3h4v7H7zm10 7h-4v-7h4zm2-9h-6V9h6z"/></svg></div><div><h3>Диагностика — бесплатно</h3><p>Обычно 25 000 ₸, но по заявке проводится бесплатно и ни к чему не обязывает.</p></div></div>
+     <div class="pbox rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#5a4fcf" d="M12 2 3 6v6c0 5 3.8 9.4 9 10 5.2-.6 9-5 9-10V6zm-1.4 14.2-3.8-3.8 1.4-1.4 2.4 2.4 5.4-5.4 1.4 1.4z"/></svg></div><div><h3>«Гарантия гранта»</h3><p>Для подготовки к ЕНТ — программа по договору. Условия подробно объяснит специалист.</p></div></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- ФИЛИАЛЫ -->
+ <section class="band" id="places">
+  <div class="wrap">
+   <span class="eyebrow">Адреса</span>
+   <h2>Головной офис и 5 филиалов</h2>
+   <div class="places">
+    <div class="hq rv">
+     <span class="tagw">Головной офис · диагностика</span>
+     <h3 style="font-size:28px">Гагарина, 124</h3>
+     <p>Угол Абая, 2 этаж, офис 774. Сюда нужно прийти только на первичную диагностику — учиться можно в любом удобном филиале.</p>
+     <a class="btn white" href="https://2gis.kz/almaty/search/%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD%D0%B0%20124">Маршрут в 2ГИС</a>
+    </div>
+    <div class="brs" id="brList"></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- FAQ -->
+ <section class="band" id="faq" style="background:var(--soft)"><div class="planet pl4" data-s=".3" aria-hidden="true"></div>
+  <div class="wrap faqg">
+   <div><span class="eyebrow">Вопросы</span><h2>Частые вопросы родителей</h2><p class="lede">Не нашли ответ? Напишите нам в WhatsApp — ответим.</p></div>
+   <div class="faq">
+    <details open><summary>Диагностика правда бесплатная?</summary><p>Да. Обычно комплексная диагностика и консультация стоят 25 000 ₸, но по заявке проводятся бесплатно. Встреча ни к чему не обязывает.</p></details>
+    <details><summary>Сколько стоит обучение?</summary><p>В среднем от 40 000 ₸ в месяц. Точная стоимость зависит от программы, пакета и условий оплаты.</p></details>
+    <details><summary>Как проходят занятия?</summary><p>Офлайн, с преподавателями, в группах по 6–8 человек. 3 раза в неделю по 3 часа: ПН/СР/ПТ или ВТ/ЧТ/СБ. Есть утренние, дневные и вечерние группы — подбираем под школьную смену.</p></details>
+    <details><summary>Кто преподаёт?</summary><p>Квалифицированные преподаватели, в том числе выпускники РФМШ и Назарбаев Университета. Профориентацию проводит эксперт-психолог со стажем более 8 лет.</p></details>
+    <details><summary>Что такое «Гарантия гранта»?</summary><p>Программа для подготовки к ЕНТ, которая действует по договору. Подробные условия объяснит специалист на консультации.</p></details>
+    <details><summary>Ребёнок сильно отстаёт — успеем?</summary><p>С этим мы и работаем: на диагностике находим пробелы, постепенно их закрываем и параллельно укрепляем текущую программу.</p></details>
+   </div>
+  </div>
+ </section>
+
+ <!-- ЗАЯВКА -->
+ <section class="band signup" id="signup">
+  <div class="wrap sgrid">
+   <div>
+    <span class="eyebrow" style="color:#c9b8ff">Запись</span>
+    <h2>Запишитесь на бесплатную диагностику</h2>
+    <p class="lede">Оставьте данные — сайт соберёт заявку, а вы отправите её нам в WhatsApp одним нажатием.</p>
+    <ul class="perks"><li><i></i>Узнаете реальный уровень ребёнка</li><li><i></i>Получите план подготовки от специалиста</li><li><i></i>Бесплатно вместо 25 000 ₸</li></ul>
+    <div class="contacts">
+     <a href="https://wa.me/77776025796"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25d366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path fill="#fff" d="M9 7.5c-.3-.6-.6-.6-.9-.6h-.7c-.3 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.6 5.6 4.9 2.8 1.1 3.3.9 3.9.8.6-.1 2-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4l-2-.9c-.3-.1-.5-.2-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6L9 7.5z"/></svg>+7 777 602 5796</a>
+     <a href="https://instagram.com/newton.kazakhstan"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f9a23b"/><stop offset=".5" stop-color="#e1306c"/><stop offset="1" stop-color="#833ab4"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="url(#ig)" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="url(#ig)" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#e1306c"/></svg>@newton.kazakhstan</a>
+    </div>
+   </div>
+   <form id="f" novalidate>
+    <h3>Заявка на диагностику</h3>
+    <div class="row">
+     <label>Ваше имя<input id="name" autocomplete="name" placeholder="Например, Айгерим"></label>
+     <label>Телефон<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __"></label>
+    </div>
+    <div class="row">
+     <label>Класс ребёнка<select id="grade"></select></label>
+     <label>Филиал для занятий<select id="branch"></select></label>
+    </div>
+    <label>Цель<select id="goal"></select></label>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" type="submit">Отправить заявку</button>
+    <div class="ready" id="ready" aria-live="polite">
+     <strong>Заявка готова — отправьте её в WhatsApp</strong>
+     <code id="msg"></code>
+     <div class="bt"><a class="btn" id="wa" href="#">Открыть WhatsApp</a><button class="btn plain" type="button" id="copy">Скопировать</button></div>
+     <span class="note" id="cnote">Если WhatsApp не открылся — скопируйте текст и отправьте на +7 777 602 5796.</span>
+    </div>
+   </form>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <a class="logo" href="#top" style="color:#fff"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#nmark"/></svg>newton</a>
+  <nav aria-label="Нижнее меню"><a href="#goals">Программы</a><a href="#start">Как начать</a><a href="#price">Стоимость</a><a href="#places">Филиалы</a><a href="#signup">Записаться</a></nav>
+  <span>© Newton Kazakhstan · Алматы</span>
+ </div>
+</footer>
+
+<div class="mbar" id="mbar">
+ <a class="btn" href="#signup">Бесплатная диагностика</a>
+ <a class="btn wa" href="https://wa.me/77776025796" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14c-.2.7-1.4 1.4-2 1.5-.5.1-1.1.1-3.6-.8-3-1.2-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5l1 2.4c.1.2.1.4 0 .6l-.4.6-.5.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.6.3.1.2.1.8-.1 1.5z"/></svg></a>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+ <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+{
+ const $=id=>document.getElementById(id);
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const IC={
+  base:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 13h8v8H3zm2 2v4h4v-4zm8-12h8v8h-8zm2 2v4h4V5zM3 3h8v8H3zm10 10h8v8h-8z" opacity=".95"/></svg>',
+  spec:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.9V17h2V9zm-6 9.2v4.3L12 20l6-3.5v-4.3L12 15.5z"/></svg>',
+  mid:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 20 20 4l1.4 1.4-16 16zM6 3h2v3h3v2H8v3H6V8H3V6h3zm9 13h6v2h-6z"/></svg>',
+  ent:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10h-2a8 8 0 1 1-8-8zm0 4a6 6 0 1 0 6 6h-2a4 4 0 1 1-4-4zm0 4a2 2 0 1 0 2 2l7-7-1.4-1.4-6.3 6.3A2 2 0 0 0 12 10z"/></svg>',
+  prof:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm-5.5-2.5 7.5-3.5 3.5-7.5-7.5 3.5zm5.5-6.6a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z"/></svg>'
+ };
+ const P=[
+  {id:'base',c:'#1e80e0',cls:'3–6 класс',t:'Школьная база',d:'Закрываем пробелы и укрепляем текущую программу.',tags:['Математика','Логика','3 языка'],goal:'Подтянуть знания и закрыть пробелы',grade:5,
+   full:'Наша задача — не временно улучшить оценку, а понять, какие темы были недопоняты раньше, закрыть пробелы и параллельно укрепить текущую школьную программу.',
+   subj:['Математика','Логика','Казахский язык','Русский язык','Английский язык'],
+   listT:'На диагностике определим',list:['что ребёнок знает уверенно','какие темы вызывают сложности','где накопились пробелы','какие предметы требуют больше внимания','какой уровень группы подойдёт'],
+   call:'Расписание подбираем с учётом <b>школьной смены</b> ребёнка.'},
+  {id:'spec',c:'#5a4fcf',cls:'Поступление',t:'НИШ · БИЛ · РФМШ',d:'Готовим к уровню и формату вступительных заданий.',tags:['Математика','Логика','3 языка'],goal:'Поступление в НИШ / БИЛ (КТЛ)',grade:5,
+   full:'Не только повышаем оценки: укрепляем базовые знания, закрываем пробелы и постепенно готовим ребёнка к уровню и формату вступительных заданий выбранной школы.',
+   subj:['Математика','Логика','Казахский язык','Русский язык','Английский язык'],
+   listT:'Отдельное направление — РФМШ',list:['профильная математическая подготовка','логика решения задач','скорость','умение применять знания на практике'],
+   call:'Даже если ребёнок учится на 4–5, школьная оценка не всегда показывает <b>готовность к заданиям РФМШ</b>. Это покажет диагностика.'},
+  {id:'mid',c:'#3f3fb8',cls:'7–9 класс',t:'Алгебра, геометрия, физика',d:'Находим пробелы прошлых лет и укрепляем текущую программу.',tags:['Алгебра','Геометрия','Физика','English'],goal:'Подтянуть знания и закрыть пробелы',grade:8,
+   full:'В этом возрасте темы связаны между собой, и сложности с новой программой часто возникают из-за пробелов прошлых лет. Мы не просто разбираем домашние задания: находим слабые темы, постепенно закрываем пробелы и одновременно укрепляем текущую программу.',
+   subj:['Алгебра','Геометрия','Физика','Английский язык'],
+   listT:'Диагностика покажет',list:['реальный уровень знаний','сильные и слабые темы','где именно появились пробелы','какие предметы требуют усиления'],
+   call:'Вы заранее понимаете <b>причину сложностей</b> и план работы — а не просто записываетесь на дополнительные занятия.'},
+  {id:'ent',c:'#8a2fa6',cls:'10–11 класс',t:'ЕНТ и грант',d:'4 предмета ЕНТ в одном центре и «Гарантия гранта».',tags:['Мат. грамотность','История КЗ','2 профильных'],goal:'Подготовка к ЕНТ и грант',grade:11,
+   full:'Ребёнок готовится в одном центре по единой системе — не нужно искать отдельных преподавателей по каждому предмету. Определяем текущую точку ученика, закрываем пробелы и выводим к нужному результату на ЕНТ.',
+   subj:['Математическая грамотность','История Казахстана','Профильный предмет 1','Профильный предмет 2'],
+   score:true,listT:'На консультации',list:['разбор результатов пробного ЕНТ','цель по баллам и выбор вуза','профильные предметы под специальность','стратегия подготовки с учётом оставшегося времени'],
+   call:'<b>«Гарантия гранта»</b> — программа по договору. Условия подробно объяснит специалист на консультации.'},
+  {id:'prof',c:'#a0298f',cls:'9–11 класс',t:'Профориентация',d:'Тест Голланда и консультация психолога — осознанный выбор профессии.',tags:['Профессия','Предметы ЕНТ','Вуз'],goal:'Профориентация',grade:10,
+   full:'Нередко дети выбирают направление под влиянием друзей или популярности профессии. Наша цель — не выбрать профессию за ребёнка, а помочь ему принять собственное обоснованное решение.',
+   subj:['Тест по методике Голланда','Консультация психолога (8+ лет)','Выбор профессии','Предметы ЕНТ и вуз'],
+   listT:'По итогам встречи вы получите',list:['результаты профориентационного тестирования','рекомендации по профессиональным направлениям','варианты специальностей и вузов','ориентиры по профильным предметам и подготовке к ЕНТ'],
+   call:'Сейчас консультация и диагностика — <b>бесплатно вместо 25 000 ₸</b>. На встрече желательно присутствие родителей.'}
+ ];
+
+ // карточки целей
+ $('goalsGrid').innerHTML=P.map((p,i)=>`<button class="goal rv" style="--c:${p.c}" data-i="${i}" aria-haspopup="dialog"><span class="ic">${IC[p.id]}</span><span class="cls">${p.cls}</span><h3>${p.t}</h3><p>${p.d}</p><span class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</span><span class="more">Подробнее о программе</span></button>`).join('');
+
+ // модальное окно
+ let lastFocus=null;
+ const open=i=>{const p=P[i];lastFocus=document.activeElement;
+  $('sheet').style.setProperty('--c',p.c);
+  $('sheet').innerHTML=`<div class="top"><button class="x" id="mx" aria-label="Закрыть">×</button><div class="cls">${p.cls}</div><h3 id="mTitle">${p.t}</h3></div>
+  <div class="body"><p>${p.full}</p>
+   <div><h4>Предметы и направления</h4><div class="subj">${p.subj.map(s=>`<div><i></i>${s}</div>`).join('')}</div></div>
+   ${p.score?`<div><h4>Пример: от текущего балла к цели</h4><div class="score"><div><span>Сейчас</span><div class="sbar"><i style="width:50%"></i></div><b>60–70</b></div><div><span>Цель</span><div class="sbar"><i class="g" style="width:89%"></i></div><b>110–125+</b></div></div></div>`:''}
+   <div><h4>${p.listT}</h4><ul class="ticks">${p.list.map(l=>`<li>${l}</li>`).join('')}</ul></div>
+   <div class="callout">${p.call}</div>
+   <p class="note">Формат: офлайн, 3 раза в неделю по 3 часа (ПН/СР/ПТ или ВТ/ЧТ/СБ), группы 6–8 человек.</p>
+  </div>
+  <div class="foot"><span class="note">Диагностика бесплатно вместо 25 000 ₸</span><a class="btn" href="#signup" id="mgo">Записаться на диагностику</a></div>`;
+  $('modal').classList.add('on');document.body.style.overflow='hidden';$('mx').focus();
+  $('mx').onclick=close;
+  $('mgo').onclick=()=>{$('grade').value=String(p.grade);$('goal').value=p.goal;close()};
+ };
+ const close=()=>{$('modal').classList.remove('on');document.body.style.overflow='';lastFocus&&lastFocus.focus&&lastFocus.focus()};
+ document.querySelectorAll('.goal').forEach(b=>b.addEventListener('click',()=>open(+b.dataset.i)));
+ $('modal').addEventListener('click',e=>{if(e.target===$('modal'))close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('modal').classList.contains('on'))close()});
+
+ // филиалы
+ const BR=[
+  {t:'Саина – Улугбека',a:'1-й микрорайон, 89а',q:'1-й микрорайон 89а'},
+  {t:'Тимирязева – Маркова',a:'Маркова, 22/37',q:'Маркова 22/37'},
+  {t:'Саяхат',a:'Пушкина, 2/76',q:'Пушкина 2/76'},
+  {t:'Жарокова – Ходжанова',a:'Жарокова / Ходжанова',q:'Жарокова Ходжанова'},
+  {t:'Толе би – Нурмакова',a:'Толе би / Нурмакова',q:'Толе би Нурмакова'}
+ ];
+ const pin='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z" fill="url(#nG)"/><circle cx="12" cy="9.5" r="2.6" fill="#fff"/></svg>';
+ $('brList').innerHTML=BR.map(b=>`<a class="br rv" href="https://2gis.kz/almaty/search/${encodeURIComponent(b.q)}"><span class="pin">${pin}</span><span><b>${esc(b.t)}</b><small>${esc(b.a)}</small></span><span class="go">2ГИС →</span></a>`).join('');
+
+ // форма
+ $('grade').innerHTML=[3,4,5,6,7,8,9,10,11].map(g=>`<option value="${g}">${g} класс</option>`).join('');
+ $('branch').innerHTML='<option value="">Подберите ближайший</option>'+BR.map(b=>`<option>${esc(b.t)}</option>`).join('');
+ const goals=['Подтянуть знания и закрыть пробелы','Поступление в НИШ / БИЛ (КТЛ)','Поступление в РФМШ','Подготовка к ЕНТ и грант','Профориентация'];
+ $('goal').innerHTML=goals.map(g=>`<option>${g}</option>`).join('');
+ $('grade').value='9';
+ $('grade').addEventListener('change',()=>{const g=+$('grade').value;$('goal').value=g>=10?'Подготовка к ЕНТ и грант':'Подтянуть знания и закрыть пробелы'});
+ try{const d=JSON.parse(localStorage.getItem('newton-form')||'{}');if(d.name)$('name').value=d.name;if(d.phone)$('phone').value=d.phone}catch(e){}
+ $('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('name').value.trim(),digits=$('phone').value.replace(/\D/g,'');
+  $('name').setAttribute('aria-invalid',!name);$('phone').setAttribute('aria-invalid',digits.length<10);
+  if(!name){$('err').textContent='Укажите, пожалуйста, имя.';$('name').focus();return}
+  if(digits.length<10){$('err').textContent='Проверьте номер телефона.';$('phone').focus();return}
+  $('err').textContent='';
+  try{localStorage.setItem('newton-form',JSON.stringify({name,phone:$('phone').value}))}catch(e){}
+  const br=$('branch').value?`, филиал для занятий — ${$('branch').value}`:'';
+  const text=`Здравствуйте! Меня зовут ${name}. Хочу записаться на бесплатную диагностику в Newton: ${$('grade').value} класс, цель — ${$('goal').value.toLowerCase()}${br}. Мой телефон: ${$('phone').value.trim()}.`;
+  $('msg').textContent=text;$('wa').href='https://wa.me/77776025796?text='+encodeURIComponent(text);
+  $('ready').classList.add('on');$('ready').scrollIntoView({block:'nearest'});
+ });
+ $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('cnote').textContent='Скопировано. Вставьте в чат WhatsApp: +7 777 602 5796.'}catch(e){$('cnote').textContent='Не удалось скопировать — выделите текст вручную.'}});
+
+ // лестница знаний
+ const st=[5,6,7,8,9],gap=new Set([6,7]);
+ $('stairs').innerHTML=st.map((g,i)=>{const x=10+i*84,h=40+i*36,y=220-h,m=gap.has(g);
+  return (m?`<rect x="${x}" y="${y}" width="76" height="${h}" rx="12" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.5" stroke-dasharray="7 6"/><rect class="fill" x="${x}" y="${y}" width="76" height="${h}" rx="12" fill="#7cc0ff" style="transform-origin:${x+38}px 220px"/>`
+   :`<rect x="${x}" y="${y}" width="76" height="${h}" rx="12" fill="${i===4?'#fff':'rgba(255,255,255,.22)'}"/>`)+
+  `<text x="${x+38}" y="${y+28}" text-anchor="middle" font-family="Jost,sans-serif" font-weight="700" font-size="20" fill="${i===4?'#3e34b0':m?'#0e1a3a':'#fff'}">${g} кл</text>`}).join('')+
+  `<use href="#nmark" x="352" y="${220-184-62}" width="60" height="60"/>`;
+
+ // анимации появления
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const fills=[...document.querySelectorAll('#stairs .fill')];
+ if(!reduce)fills.forEach(f=>{f.style.transition='transform 1s cubic-bezier(.2,.7,.2,1)';f.style.transform='scaleY(0)'});
+ const items=[...document.querySelectorAll('.rv')];
+ if('IntersectionObserver' in window&&!reduce){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  items.forEach((el,i)=>{el.style.setProperty('--d',(i%3)*90+'ms');io.observe(el)});
+  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fills.forEach((f,i)=>setTimeout(()=>f.style.transform='scaleY(1)',400+i*450));so.disconnect()}}),{threshold:.4});
+  so.observe($('stairs'));
+ }else{items.forEach(el=>el.classList.add('in'));fills.forEach(f=>f.style.transform='none')}
+
+ // шапка и липкая кнопка
+ const onScroll=()=>{const y=scrollY;$('hdr').classList.toggle('solid',y>40);$('mbar').classList.toggle('on',y>520&&y<document.body.scrollHeight-innerHeight-500)};
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+
+<script>
+/* ═══ живой космос ═══ */
+(()=>{
+ const $=id=>document.getElementById(id);
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const fine=matchMedia('(pointer: fine)').matches;
+ document.querySelectorAll('.split .w').forEach((w,i)=>w.style.setProperty('--i',i));
+
+ // ── звёздное небо на canvas ──
+ const cv=$('cosmos'),cx=cv.getContext('2d');
+ const COL=['255,255,255','205,225,255','255,228,242','185,205,255','255,214,186'];
+ const gs=()=>(Math.random()+Math.random()+Math.random()-1.5)/1.5;
+ let W=0,H=0,stars=[],band=null,BL=0,BH=0,mx=innerWidth/2,my=innerHeight*.4,sx=mx,sy=my,lastMove=-1e9,shots=[],parts=[],nextShot=2200;
+ const t0=performance.now();
+
+ function makeBand(){
+  BL=Math.ceil(Math.hypot(W,H)*1.3);BH=Math.ceil(Math.max(W,H)*.55);
+  const c=document.createElement('canvas');c.width=BL;c.height=BH;const b=c.getContext('2d');
+  b.globalCompositeOperation='lighter';
+  const neb=['120,90,255','60,120,255','200,70,190','255,140,110','90,60,200'];
+  for(let i=0;i<80;i++){const x=Math.random()*BL,y=BH/2+gs()*BH*.15,r=BH*(.05+Math.random()*.2),k=neb[Math.random()*5|0],a=.03+Math.random()*.05;
+   const gr=b.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${k},${a})`);gr.addColorStop(1,`rgba(${k},0)`);b.fillStyle=gr;b.fillRect(x-r,y-r,r*2,r*2)}
+  const qx=BL*.6,qy=BH*.5,core=b.createRadialGradient(qx,qy,0,qx,qy,BH*.5);
+  core.addColorStop(0,'rgba(255,225,190,.38)');core.addColorStop(.25,'rgba(255,150,110,.13)');core.addColorStop(1,'rgba(255,120,140,0)');
+  b.fillStyle=core;b.fillRect(0,0,BL,BH);
+  const n=Math.round(BL*3.5);
+  for(let i=0;i<n;i++){const x=Math.random()*BL,y=BH/2+gs()*BH*.22,s=Math.random()<.93?.8:1.6;b.fillStyle=`rgba(${COL[Math.random()*5|0]},${(Math.random()*.75).toFixed(2)})`;b.fillRect(x,y,s,s)}
+  b.globalCompositeOperation='destination-out';
+  for(let x=0;x<BL;x+=BH*.035){const y=BH/2+Math.sin(x/BL*7)*BH*.035+gs()*BH*.02,r=BH*(.03+Math.random()*.05),gr=b.createRadialGradient(x,y,0,x,y,r);
+   gr.addColorStop(0,'rgba(0,0,0,.4)');gr.addColorStop(1,'rgba(0,0,0,0)');b.fillStyle=gr;b.fillRect(x-r,y-r,r*2,r*2)}
+  return c;
+ }
+ function build(){
+  const w=innerWidth,h=innerHeight;
+  if(w<2||h<2)return false;
+  if(stars.length&&Math.abs(w-W)<2&&Math.abs(h-H)<160)return false;
+  W=w;H=h;const D=Math.min(devicePixelRatio||1,2);
+  cv.width=Math.round(W*D);cv.height=Math.round(H*D);cx.setTransform(D,0,0,D,0,0);
+  const n=Math.min(1100,Math.round(W*H/1400));
+  stars=Array.from({length:n},()=>{const z=Math.random()**2;return{x:Math.random()*W,y:Math.random()*H,z,r:.35+z*1.8,c:COL[Math.random()*5|0],p:Math.random()*6.3,s:.6+Math.random()*2.6}});
+  band=makeBand();return true;
+ }
+ function shoot(){const a=.12+Math.random()*.4,v=13+Math.random()*9;
+  shots.push({x:-.1*W+Math.random()*W*.8,y:Math.random()*H*.45,vx:Math.cos(a)*v,vy:Math.sin(a)*v,len:120+Math.random()*160,life:1})}
+ function frame(now){
+  if(!band&&!build()){if(!reduce)requestAnimationFrame(frame);return}
+  const t=(now-t0)/1000,sc=scrollY,maxS=Math.max(1,document.documentElement.scrollHeight-H),pr=Math.min(1,sc/maxS);
+  sx+=(mx-sx)*.06;sy+=(my-sy)*.06;
+  const ox=sx/W-.5,oy=sy/H-.5;
+  const wl=reduce?0:Math.max(0,1-t/1.9),warp=wl*wl*wl;
+  cx.clearRect(0,0,W,H);
+  // млечный путь
+  cx.save();cx.globalAlpha=.95*(1-warp);
+  cx.translate(W*.5-ox*34,H*(.36+pr*.3)-oy*34);cx.rotate(-.42+pr*.55);
+  cx.drawImage(band,-BL/2,-BH/2);cx.restore();
+  // свет курсора
+  if(fine){const g=cx.createRadialGradient(sx,sy,0,sx,sy,300);g.addColorStop(0,'rgba(130,110,255,.11)');g.addColorStop(1,'rgba(130,110,255,0)');cx.fillStyle=g;cx.fillRect(sx-300,sy-300,600,600)}
+  // звёзды
+  const ccx=W/2,ccy=H/2,near=[];
+  for(const s of stars){
+   let x=s.x-ox*70*s.z,y=(s.y-sc*(.02+s.z*.25)-oy*40*s.z)%H;
+   if(y<0)y+=H;x=((x%W)+W)%W;
+   const a=reduce?.85:.5+.5*Math.sin(t*s.s+s.p);
+   if(warp>.003){
+    const dx=x-ccx,dy=y-ccy,k=.06+.94*(1-warp),tk=k*(1-.55*warp);
+    cx.strokeStyle=`rgba(${s.c},${(.35+.65*a).toFixed(2)})`;cx.lineWidth=s.r;
+    cx.beginPath();cx.moveTo(ccx+dx*tk,ccy+dy*tk);cx.lineTo(ccx+dx*k,ccy+dy*k);cx.stroke();continue;
+   }
+   cx.fillStyle=`rgba(${s.c},${(.25+.75*a*(.4+s.z*.6)).toFixed(2)})`;
+   if(s.r<1.1)cx.fillRect(x,y,s.r*1.3,s.r*1.3);
+   else{cx.beginPath();cx.arc(x,y,s.r,0,6.283);cx.fill();
+    if(s.z>.8){const L=s.r*5*a;cx.fillStyle=`rgba(${s.c},${(.25*a).toFixed(2)})`;cx.fillRect(x-L,y-.4,L*2,.8);cx.fillRect(x-.4,y-L,.8,L*2)}}
+   if(fine&&s.z>.25){const d=Math.hypot(x-sx,y-sy);if(d<190)near.push([x,y])}
+  }
+  // созвездия у курсора
+  const act=Math.max(0,1-(now-lastMove)/1600);
+  if(act>0&&near.length>1){cx.lineWidth=.7;const m=Math.min(near.length,16);
+   for(let i=0;i<m;i++)for(let j=i+1;j<m;j++){const d=Math.hypot(near[i][0]-near[j][0],near[i][1]-near[j][1]);
+    if(d<125){cx.strokeStyle=`rgba(175,195,255,${(act*(1-d/125)*.55).toFixed(3)})`;cx.beginPath();cx.moveTo(near[i][0],near[i][1]);cx.lineTo(near[j][0],near[j][1]);cx.stroke()}}}
+  // падающие звёзды
+  if(!reduce&&now>nextShot&&warp<.01){shoot();nextShot=now+1600+Math.random()*4200}
+  shots=shots.filter(s=>{s.x+=s.vx;s.y+=s.vy;s.life-=.011;if(s.life<=0)return false;
+   const v=Math.hypot(s.vx,s.vy),tx=s.x-s.vx/v*s.len,ty=s.y-s.vy/v*s.len,g=cx.createLinearGradient(s.x,s.y,tx,ty);
+   g.addColorStop(0,`rgba(255,255,255,${s.life})`);g.addColorStop(.25,`rgba(200,170,255,${s.life*.5})`);g.addColorStop(1,'rgba(200,170,255,0)');
+   cx.strokeStyle=g;cx.lineWidth=1.6;cx.beginPath();cx.moveTo(s.x,s.y);cx.lineTo(tx,ty);cx.stroke();
+   cx.fillStyle=`rgba(255,255,255,${s.life})`;cx.beginPath();cx.arc(s.x,s.y,1.6,0,6.283);cx.fill();return true});
+  // звёздная пыль
+  parts=parts.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy=p.vy*.97+.012;p.life-=p.d;if(p.life<=0)return false;
+   cx.fillStyle=`rgba(${p.c},${p.life.toFixed(2)})`;cx.beginPath();cx.arc(p.x,p.y,p.r*p.life,0,6.283);cx.fill();return true});
+  if(!reduce)requestAnimationFrame(frame);
+ }
+ build();
+ if(reduce)frame(performance.now());else requestAnimationFrame(frame);
+ addEventListener('resize',()=>{if(build()&&reduce)frame(performance.now())});
+
+ let tick=0;
+ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;lastMove=performance.now();
+  if(fine&&!reduce&&(tick++&1)&&parts.length<260)parts.push({x:mx,y:my,vx:(Math.random()-.5)*.8,vy:(Math.random()-.5)*.8,life:1,d:.018+Math.random()*.02,r:1+Math.random()*1.6,c:COL[Math.random()*5|0]})},{passive:true});
+ addEventListener('pointerdown',e=>{if(reduce)return;for(let i=0;i<34;i++){const a=Math.random()*6.283,v=1+Math.random()*4.5;
+  parts.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,d:.01+Math.random()*.015,r:1.2+Math.random()*2,c:COL[Math.random()*5|0]})}},{passive:true});
+
+ // ── горы: естественный рельеф ──
+ const ridge=(base,amp,seed)=>{let d=`M-60 ${base}`;for(let x=-60;x<=1500;x+=12){
+   const y=base-amp*(.55*Math.sin(x/170+seed)+.3*Math.sin(x/61+seed*2.3)+.15*Math.sin(x/23+seed*4.1))-Math.random()*amp*.08;d+=`L${x} ${y.toFixed(1)}`}
+  return d+'V360H-60Z'};
+ [['.far path',190,46,1.3],['.mid path',248,34,4.2],['.near path',298,24,7.7]].forEach(([q,b,a,s])=>{const p=document.querySelector('.horizon '+q);if(p)p.setAttribute('d',ridge(b,a,s))});
+
+ // ── свет под курсором и 3D-наклон карточек ──
+ document.querySelectorAll('.goal,.tile,.pbox,.br,.pcard,.hq,#f').forEach(c=>{
+  const sp=document.createElement('i');sp.className='spot';sp.setAttribute('aria-hidden','true');c.appendChild(sp);
+  const tilt=fine&&!reduce&&!c.matches('#f,.br');if(tilt)c.classList.add('tilt');
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+   c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');
+   if(tilt){c.style.setProperty('--ry',((x/r.width-.5)*9).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y/r.height)*9).toFixed(2)+'deg')}});
+  c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')});
+ });
+
+ // ── орбиты и горы следят за мышью ──
+ const hero=document.querySelector('.hero'),orb=document.querySelector('.orbit');
+ if(fine&&!reduce)hero.addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+  orb.style.setProperty('--ox',(x*18).toFixed(2)+'deg');orb.style.setProperty('--oy',(-y*18).toFixed(2)+'deg');hero.style.setProperty('--hx',(x*2).toFixed(3))});
+
+ // ── магнитные кнопки ──
+ if(fine&&!reduce)document.querySelectorAll('.hero .btn,.nav .btn,.signup .btn,.pcard .btn,.hq .btn').forEach(b=>{
+  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${((e.clientX-r.left-r.width/2)*.22).toFixed(1)}px ${((e.clientY-r.top-r.height/2)*.35).toFixed(1)}px`});
+  b.addEventListener('pointerleave',()=>b.style.translate='')});
+
+ // ── заголовки секций появляются ──
+ const hs=[...document.querySelectorAll('.band h2,.band .eyebrow,.band .lede')];
+ if('IntersectionObserver' in window&&!reduce){
+  hs.forEach(h=>h.classList.add('rv'));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+  hs.forEach(h=>{h.style.setProperty('--d',(h.matches('h2')?80:h.matches('.lede')?180:0)+'ms');io.observe(h)});
+ }
+
+ // ── счётчики ──
+ if(!reduce)document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,st=performance.now()+1500;el.textContent='0';
+  const run=now=>{const k=Math.min(1,Math.max(0,(now-st)/1700)),e=1-Math.pow(1-k,4);el.textContent=Math.round(n*e).toLocaleString('ru-RU');if(k<1)requestAnimationFrame(run)};
+  requestAnimationFrame(run)});
+
+ // ── параллакс планет и полоса прогресса ──
+ const pls=[...document.querySelectorAll('.planet')];
+ const onS=()=>{const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
+  $('prog').style.transform=`scaleX(${max>0?(y/max).toFixed(4):0})`;
+  if(!reduce)pls.forEach(p=>{const r=p.parentElement.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)return;
+   p.style.transform=`translate3d(0,${((r.top+r.height/2-innerHeight/2)*+p.dataset.s).toFixed(1)}px,0)`})};
+ addEventListener('scroll',onS,{passive:true});onS();
+})();
+</script>
+</body>
+</html>
